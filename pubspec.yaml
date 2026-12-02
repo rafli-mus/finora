@@ -1,0 +1,49 @@
+name: finora
+description: "FINORA — Personal Finance Tracker modern yang dirancang untuk kebutuhan keuangan masyarakat Indonesia."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material Design 3 (pustaka Material resmi yang sudah dipisahkan dari framework).
+  material_ui: ^1.11.0
+  # State management.
+  flutter_riverpod: ^3.4.0
+  # Penyimpanan lokal (SQLite).
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  # Hash kata sandi akun lokal (SHA-256 + salt).
+  crypto: ^3.0.6
+  # Format tanggal untuk kalender Material berbahasa Indonesia (awal minggu Senin).
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # SQLite di mesin pengembang untuk menguji repository lokal.
+  sqflite_common_ffi: ^2.3.6
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
