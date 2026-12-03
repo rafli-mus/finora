@@ -21,6 +21,7 @@ dependencies:
   crypto: ^3.0.6
   # Format tanggal untuk kalender Material berbahasa Indonesia (awal minggu Senin).
   intl: ^0.20.2
+  sqflite_common_ffi_web: ^1.3.1
 
 dev_dependencies:
   flutter_test:

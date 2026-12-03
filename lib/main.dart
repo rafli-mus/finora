@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart'
+    show databaseFactoryFfiWebNoWebWorker;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +25,13 @@ Future<void> main() async {
 
   try {
     const clock = JakartaClock();
-    final db = await AppDatabase.open(clock: clock);
+    // Versi web (demo portofolio): SQLite berjalan lewat WebAssembly di browser.
+    final db = kIsWeb
+        ? await AppDatabase.open(
+            clock: clock,
+            factory: databaseFactoryFfiWebNoWebWorker,
+            path: 'finora.db')
+        : await AppDatabase.open(clock: clock);
 
     // Muat preferensi & sesi lebih dulu agar tema langsung benar
     // (tanpa kedipan) saat aplikasi pertama kali tampil.

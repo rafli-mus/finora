@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_routes.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_strings.dart';
+import '../../core/utils/stage_gate.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../widgets/finora_logo.dart';
@@ -37,8 +38,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   @override
   void initState() {
     super.initState();
-    _controller.forward();
-    Future<void>.delayed(const Duration(milliseconds: 1700), _goNext);
+    // versi web: tunggu demo terlihat di layar dulu (di portofolio demo dimuat lebih awal)
+    waitForStage().then((_) {
+      if (!mounted) return;
+      _controller.forward();
+      Future<void>.delayed(const Duration(milliseconds: 1700), _goNext);
+    });
   }
 
   void _goNext() {
