@@ -57,9 +57,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(authProvider);
-    final preview = user == null
-        ? null
-        : user.copyWith(
+    final preview = user?.copyWith(
             name: _name.text.trim().isEmpty ? user.name : _name.text,
             avatarColor: _avatarColor,
           );

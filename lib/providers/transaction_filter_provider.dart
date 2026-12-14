@@ -146,12 +146,12 @@ List<TransactionGroup> groupByDate(List<TransactionModel> list) {
 
   void flush() {
     if (current != null && items.isNotEmpty) {
-      groups.add(TransactionGroup(date: current!, items: items, net: net));
+      groups.add(TransactionGroup(date: current, items: items, net: net));
     }
   }
 
   for (final t in list) {
-    if (current == null || !DateUtilsId.isSameDay(current!, t.date)) {
+    if (current == null || !DateUtilsId.isSameDay(current, t.date)) {
       flush();
       current = DateUtilsId.dateOnly(t.date);
       items = <TransactionModel>[];

@@ -7,9 +7,8 @@ class FinoraPageRoute<T> extends PageRouteBuilder<T> {
   FinoraPageRoute({
     required WidgetBuilder builder,
     super.settings,
-    bool fullscreenDialog = false,
+    super.fullscreenDialog,
   }) : super(
-          fullscreenDialog: fullscreenDialog,
           transitionDuration: AppDurations.medium,
           reverseTransitionDuration: AppDurations.medium,
           pageBuilder: (context, animation, secondaryAnimation) =>
